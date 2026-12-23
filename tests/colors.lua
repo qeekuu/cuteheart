@@ -49,6 +49,7 @@ local decorative = {
   NvimTreeEndOfBuffer = true,
   Whitespace = true,
   CuteheartHeart = true,
+  CuteheartSaveHeartFading = true,
   CuteheartMuted = true,
   TelescopeSelectionCaret = true,
   CuteheartStartSelectedKey = true, -- one bold letter as in the design, 4.2:1 in Kiss

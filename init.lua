@@ -34,3 +34,4 @@ require("lazy").setup("plugins", {
 require("cuteheart.keymaps")
 require("cuteheart.start").setup()
 require("cuteheart.heart").setup()
+require("cuteheart.save_hearts").setup()

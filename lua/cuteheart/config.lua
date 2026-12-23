@@ -10,6 +10,9 @@ return {
   -- That heart is sad while the file has errors
   moods = true,
 
+  -- Three small hearts float up when you save a file
+  save_hearts = true,
+
   -- The screen with the heart when Neovim starts without a file
   start_screen = true,
 
