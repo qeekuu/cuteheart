@@ -105,7 +105,7 @@ return {
 		dependencies = { "nvim-lua/plenary.nvim" },
 		config = function()
 			require("todo-comments").setup()
-			vim.keymap.set('n', '<leader>td', '<cmd>TodoTrouble<CR>') -- all TODO list
+			vim.keymap.set('n', '<leader>T', '<cmd>TodoTrouble<CR>') -- all TODO list
 		end,
 	},
 }

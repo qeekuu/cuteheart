@@ -1,3 +1,13 @@
+-- First of the given programs that exists here, or nil
+local function find_program(...)
+  for _, name in ipairs({ ... }) do
+    local path = vim.fn.exepath(vim.fn.expand(name))
+    if path ~= "" then
+      return path
+    end
+  end
+end
+
 return {
 -- Mason - LSP servers Installer
   {
@@ -37,9 +47,10 @@ return {
 	  })
 	  vim.lsp.enable("lua_ls")
 
+	  -- rust-analyzer from rustup (not Mason), so its version matches the toolchain
+	  local rust_analyzer = find_program("~/.cargo/bin/rust-analyzer", "rust-analyzer")
 	  vim.lsp.config("rust_analyzer", {
-	    -- rust-analyzer from rustup (not Mason), so its version matches the toolchain
-	    cmd = { vim.fn.expand("~/.cargo/bin/rust-analyzer") },
+	    cmd = rust_analyzer and { rust_analyzer },
 	    settings = {
 		  ["rust-analyzer"] = {
 		    check = { command = "clippy" },
@@ -47,15 +58,20 @@ return {
 		  },
 		},
 	  })
-	  vim.lsp.enable("rust_analyzer")
+	  if rust_analyzer then
+	    vim.lsp.enable("rust_analyzer")
+	  end
 
-	  -- Goose (https://aardappel.github.io/goose/), full path, so it works regardless of PATH
-	  vim.lsp.config("goose", {
-	    cmd = { vim.fn.expand("~/.local/opt/goose-v2026.6-linux-x64/goose"), "lsp" },
-	    filetypes = { "goose" },
-	    root_markers = { ".git" },
-	  })
-	  vim.lsp.enable("goose")
+	  -- Goose (https://aardappel.github.io/goose/), from PATH or unpacked in ~/.local/opt
+	  local goose = find_program("goose", "~/.local/opt/goose-v2026.6-linux-x64/goose")
+	  if goose then
+	    vim.lsp.config("goose", {
+	      cmd = { goose, "lsp" },
+	      filetypes = { "goose" },
+	      root_markers = { ".git" },
+	    })
+	    vim.lsp.enable("goose")
+	  end
 
 		local other_servers = { "clangd", "ts_ls", "texlab", "html", "cssls", "tailwindcss", "eslint", "csharp_ls" }
 		for _, server in ipairs(other_servers) do
