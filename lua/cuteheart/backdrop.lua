@@ -58,4 +58,18 @@ function M.open(win)
   return backdrop
 end
 
+-- For the windows of lazy.nvim and mason.nvim. Their own ones cover the statusline.
+function M.setup()
+  vim.api.nvim_create_autocmd("FileType", {
+    group = vim.api.nvim_create_augroup("cuteheart-backdrop", { clear = true }),
+    pattern = { "lazy", "mason" },
+    callback = function(args)
+      local win = vim.fn.bufwinid(args.buf)
+      if win ~= -1 and vim.api.nvim_win_get_config(win).relative ~= "" then
+        M.open(win)
+      end
+    end,
+  })
+end
+
 return M

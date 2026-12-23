@@ -13,7 +13,19 @@ return {
   {
     "williamboman/mason.nvim",
 	config = function()
-	  require("mason").setup()
+	  local icons = require("cuteheart.icons")
+	  require("mason").setup({
+		ui = {
+		  border = "rounded",
+		  backdrop = 100, -- off, see cuteheart.backdrop
+		  height = 0.8,
+		  icons = {
+			package_installed = icons.heart,
+			package_pending = icons.heart_half,
+			package_uninstalled = icons.heart_outline,
+		  },
+		},
+	  })
 	end,
   },
 -- Bridge between Mason and lspconfig

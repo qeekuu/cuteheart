@@ -14,18 +14,21 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath) -- Adds the downloaded manager to Neovim's runtimepath
 
--- lazy.nvim dims the editor with a full-size window, which must not get a frame
-vim.api.nvim_create_autocmd("FileType", {
-  group = vim.api.nvim_create_augroup("cuteheart-lazy", { clear = true }),
-  pattern = "lazy_backdrop",
-  callback = function(args)
-    vim.api.nvim_win_set_config(vim.fn.bufwinid(args.buf), { border = "none" })
-  end,
-})
+require("cuteheart.backdrop").setup() -- lazy.nvim may open its window right away
 
+local icons = require("cuteheart.icons")
 require("lazy").setup("plugins", {
   install = { colorscheme = { "cuteheart" } }, -- for the window of the first installation
-  ui = { border = "rounded" },
+  ui = {
+    border = "rounded",
+    backdrop = 100, -- off, cuteheart.backdrop dims the editor and leaves the statusline bright
+    icons = {
+      loaded = icons.heart,
+      not_loaded = icons.heart_outline,
+      debug = icons.heart .. " ",
+      list = { icons.heart, "➜", icons.heart_outline, "‒" },
+    },
+  },
 })
 
 require("cuteheart.keymaps")

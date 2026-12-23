@@ -279,16 +279,15 @@ local function plugins(p)
 
     -- lazy.nvim
     LazyH1 = label,
+    LazyH2 = { fg = p.text, bold = true },
     LazyButton = { fg = p.text, bg = p.rose },
     LazyButtonActive = { fg = p.text, bg = p.ribbon, bold = true },
     LazySpecial = { fg = p.raspberry },
-    LazyBackdrop = { bg = p.powder },
 
     -- mason.nvim
-    MasonBackdrop = { bg = p.powder },
     MasonHeader = label,
     MasonHeaderSecondary = label,
-    MasonHighlight = { fg = p.raspberry },
+    MasonHighlight = { fg = p.mint },
     MasonHighlightBlock = label,
     MasonHighlightBlockBold = label,
     MasonHighlightSecondary = { fg = p.violet },
