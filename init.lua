@@ -1,26 +1,4 @@
---General Settings
-local opt = vim.opt
-opt.number = true           -- Show line numbers
--- opt.relativenumber = true-- Show relative line numbers
-opt.cursorline = true	    -- Light the cursor line
-opt.mouse = "a"             -- Enable mouse support
-opt.clipboard = "unnamedplus" -- copy to system storage
-
-opt.autoindent = true       -- Enable automatic indentation
-opt.smarttab = true         -- Smart tabbing
-opt.tabstop = 2             -- Number of spaces a <Tab> counts for
-opt.shiftwidth = 2          -- Number of spaces for autoindent
-opt.softtabstop = 2         -- Number of spaces for <Tab> when editing
-opt.backspace = "indent,eol,start"
-
-opt.ignorecase = true 	    -- Case insensitive search
-opt.smartcase = true        -- Upper case if written
-opt.wildmenu = true         -- Command-line completion menu
-opt.wildmode = "full"       -- Full menu on completion
-opt.completeopt:remove("preview")
-
--- Recognise .goose files
-vim.filetype.add({ extension = { goose = "goose" } })
+require("cuteheart.options")
 
 -- Plugin Managment (Lazy.nvim)
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
@@ -355,30 +333,4 @@ require("lazy").setup({
 	}
 })
 
--- General Keymappings
-local map = vim.keymap.set
-
--- Move between windows (Alt + hjkl)
-map('n', '<A-h>', '<C-w>h')
-map('n', '<A-j>', '<C-w>j')
-map('n', '<A-k>', '<C-w>k')
-map('n', '<A-l>', '<C-w>l')
-
--- Move lines (Alt + Up/Down), like in VS Code
-map('n', '<A-Up>', '<cmd>m .-2<CR>==', { silent = true })
-map('n', '<A-Down>', '<cmd>m .+1<CR>==', { silent = true })
-map('i', '<A-Up>', '<Esc><cmd>m .-2<CR>==gi', { silent = true })
-map('i', '<A-Down>', '<Esc><cmd>m .+1<CR>==gi', { silent = true })
-map('v', '<A-Up>', ":m '<-2<CR>gv=gv", { silent = true })
-map('v', '<A-Down>', ":m '>+1<CR>gv=gv", { silent = true })
-
--- LSP hoover docs
-map('n', 'gh', "<cmd>lua vim.lsp.buf.hover()<CR>")
-
--- Go to definition
-map('n', "gd", "<cmd>lua vim.lsp.buf.definition()<CR>")
-
--- Show errors
-map('n', "ge", "<cmd>lua vim.diagnostic.open_float()<CR>")
-
-
+require("cuteheart.keymaps")
