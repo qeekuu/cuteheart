@@ -15,6 +15,7 @@ return {
 	config = function()
 	  local icons = require("cuteheart.icons")
 	  require("mason").setup({
+		registries = { "lua:cuteheart.mason", "github:mason-org/mason-registry" },
 		ui = {
 		  border = "rounded",
 		  backdrop = 100, -- off, see cuteheart.backdrop
