@@ -12,7 +12,6 @@ return {
 	config = function()
 	  require("mason-lspconfig").setup({
         ensure_installed = { "lua_ls", "clangd", "ts_ls", "texlab", "html", "cssls", "tailwindcss", "eslint", "jdtls", "csharp_ls" },
-		automatic_installation = true,
 		automatic_enable = { exclude = { "jdtls" } }, -- nvim-jdtls starts it, see ftplugin/java.lua
 	  })
 	end,
@@ -20,7 +19,13 @@ return {
 -- LSP configuration
   {
     "neovim/nvim-lspconfig",
+	dependencies = { "hrsh7th/cmp-nvim-lsp" },
 	config = function()
+	  -- Tell every server what nvim-cmp can do. Neovim merges this with its defaults.
+	  vim.lsp.config("*", {
+	    capabilities = require("cmp_nvim_lsp").default_capabilities(),
+	  })
+
 	  vim.lsp.config("lua_ls", {
 	    settings = {
 		  Lua = {

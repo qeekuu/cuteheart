@@ -41,4 +41,5 @@ require("jdtls").start_or_attach({
     "-data", data_dir,
   },
   root_dir = root_dir,
+  capabilities = vim.lsp.config["*"].capabilities, -- nvim-jdtls does not read "*" itself
 })
