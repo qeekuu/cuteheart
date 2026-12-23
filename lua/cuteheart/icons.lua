@@ -11,6 +11,7 @@ return {
   heart_broken = char(0xF02D4),
   prompt = char(0xF120),
   branch = char(0xF418),
+  folder = char(0xF07B),
   warning = char(0xF0026),
   info = char(0xF02FC),
   hint = char(0xF0335),

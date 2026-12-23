@@ -15,13 +15,26 @@ return {
 			vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = "Search in files" })
 			vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = "Open buffers" })
 
+			local icons = require("cuteheart.icons")
 			require("telescope").setup({
+				defaults = {
+					sorting_strategy = "ascending", -- the best match next to the prompt
+					layout_config = { prompt_position = "top" },
+					results_title = false,
+					dynamic_preview_title = true, -- name of the file
+					prompt_prefix = " " .. icons.heart .. " ",
+					selection_caret = icons.heart .. " ",
+					multi_icon = icons.heart_plus,
+				},
 				extensions = {
 					file_browser = {
 						previewer = false,
+						dir_icon = icons.folder,
+						dir_icon_hl = "NvimTreeFolderIcon",
 					},
 				},
 			})
+			require("cuteheart.telescope").setup()
 			require("telescope").load_extension("file_browser")
 
 			-- open the file browser in the current file's directory

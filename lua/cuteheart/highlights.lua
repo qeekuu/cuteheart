@@ -235,7 +235,7 @@ local function plugins(p)
     TelescopeBorder = { link = "FloatBorder" },
     TelescopeTitle = { link = "FloatTitle" },
     TelescopeSelection = selected,
-    TelescopeSelectionCaret = selected,
+    TelescopeSelectionCaret = { fg = p.raspberry, bg = p.ribbon },
     TelescopeMultiSelection = { fg = p.raspberry },
     TelescopeMultiIcon = { fg = p.raspberry },
     TelescopeMatching = match,
@@ -243,6 +243,15 @@ local function plugins(p)
     TelescopePromptCounter = { fg = p.ash },
     TelescopePreviewLine = { bg = p.rose },
     TelescopePreviewMatch = { link = "CurSearch" },
+    TelescopePreviewDirectory = { fg = p.raspberry, bold = true }, -- the columns of the file browser
+    TelescopePreviewRead = { fg = p.coral },
+    TelescopePreviewWrite = { fg = p.raspberry },
+    TelescopePreviewExecute = { fg = p.mint },
+    TelescopePreviewHyphen = { fg = p.ash },
+    TelescopePreviewSize = { fg = p.coral },
+    TelescopePreviewDate = { fg = p.ash },
+    TelescopeResultsNumber = { fg = p.ash },
+    TelescopeResultsComment = { fg = p.ash },
     TelescopeResultsMethod = { link = "Function" },
     TelescopeResultsStruct = { link = "Type" },
     TelescopeResultsDiffAdd = { link = "Added" },
@@ -328,6 +337,8 @@ end
 -- Our own groups: the error window, the statusline and the start screen
 local function cuteheart(p)
   return {
+    CuteheartBackdrop = { bg = p.powder },
+    CuteheartUnderline = { underline = true },
     CuteheartErrorBorder = { fg = p.error, bg = p.blush },
     CuteheartErrorTitle = { fg = p.error, bg = p.blush, bold = true },
     CuteheartFloatMuted = { fg = p.ash, bg = p.blush },
