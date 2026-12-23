@@ -1,0 +1,75 @@
+# cuteheart colors for lazygit, the Cherry variant (dark)
+# Neovim uses this file by itself, see lua/cuteheart/lazygit.lua
+gui:
+  nerdFontsVersion: "3"
+  border: rounded
+  theme:
+    activeBorderColor:
+      - "#ff86b3"
+      - bold
+    inactiveBorderColor:
+      - "#bf93a6"
+    searchingActiveBorderColor:
+      - "#d3a9f7"
+      - bold
+    optionsTextColor:
+      - "#ff86b3"
+    selectedLineFgColor:
+      - "#ffe3ee"
+      - bold
+    selectedLineBgColor:
+      - "#6f3452"
+    inactiveViewSelectedLineBgColor:
+      - "#3c1f30"
+    cherryPickedCommitFgColor:
+      - "#2e1624"
+    cherryPickedCommitBgColor:
+      - "#ff86b3"
+    markedBaseCommitFgColor:
+      - "#2e1624"
+    markedBaseCommitBgColor:
+      - "#ffb08f"
+    unstagedChangesColor:
+      - "#ff8080"
+    defaultFgColor:
+      - "#ffe3ee"
+    authorColors:
+      "*": "#d3a9f7"
+  customIcons:
+    filenames:
+      "Makefile": {icon: "", color: "#bf93a6"}
+      "Dockerfile": {icon: "\U000F0868", color: "#94c5f2"}
+      "LICENSE": {icon: "", color: "#bf93a6"}
+      "notes.txt": {icon: "\U000F01EE", color: "#ff86b3"}
+      ".gitignore": {icon: "", color: "#ffb08f"}
+      ".gitattributes": {icon: "", color: "#ffb08f"}
+      ".gitmodules": {icon: "", color: "#ffb08f"}
+      ".editorconfig": {icon: "", color: "#bf93a6"}
+    extensions:
+      ".lua": {icon: "", color: "#d3a9f7"}
+      ".rs": {icon: "", color: "#ffb08f"}
+      ".goose": {icon: "\U000F01E5", color: "#94c5f2"}
+      ".java": {icon: "", color: "#ffb08f"}
+      ".cs": {icon: "\U000F031B", color: "#8fd6c4"}
+      ".scala": {icon: "", color: "#ff8080"}
+      ".py": {icon: "", color: "#f4c25a"}
+      ".c": {icon: "", color: "#94c5f2"}
+      ".h": {icon: "", color: "#d3a9f7"}
+      ".cpp": {icon: "", color: "#94c5f2"}
+      ".hpp": {icon: "", color: "#d3a9f7"}
+      ".js": {icon: "", color: "#f4c25a"}
+      ".ts": {icon: "", color: "#94c5f2"}
+      ".jsx": {icon: "", color: "#94c5f2"}
+      ".tsx": {icon: "", color: "#94c5f2"}
+      ".html": {icon: "", color: "#ffb08f"}
+      ".css": {icon: "", color: "#d3a9f7"}
+      ".json": {icon: "", color: "#ffb08f"}
+      ".toml": {icon: "", color: "#bf93a6"}
+      ".yml": {icon: "", color: "#ff8080"}
+      ".yaml": {icon: "", color: "#ff8080"}
+      ".xml": {icon: "\U000F05C0", color: "#ffb08f"}
+      ".md": {icon: "", color: "#94c5f2"}
+      ".txt": {icon: "\U000F0219", color: "#bf93a6"}
+      ".tex": {icon: "", color: "#8fd6c4"}
+      ".sh": {icon: "", color: "#bf93a6"}
+      ".vim": {icon: "", color: "#8fd6c4"}

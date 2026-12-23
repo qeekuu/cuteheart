@@ -274,8 +274,8 @@ local function plugins(p)
     TroubleIconFile = { fg = p.text },
 
     -- lazygit.nvim
-    LazyGitFloat = { link = "NormalFloat" },
-    LazyGitBorder = { link = "FloatBorder" },
+    LazyGitFloat = { link = "Normal" },
+    LazyGitBorder = { fg = p.raspberry, bg = p.powder },
 
     -- lazy.nvim
     LazyH1 = label,
