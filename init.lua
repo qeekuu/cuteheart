@@ -1,4 +1,5 @@
 require("cuteheart.options")
+vim.cmd.colorscheme("cuteheart") -- before the plugins, so they start in the right colors
 
 -- Plugin Management (Lazy.nvim)
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
@@ -12,6 +13,8 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath) -- Adds the downloaded manager to Neovim's runtimepath
 
-require("lazy").setup("plugins")
+require("lazy").setup("plugins", {
+  install = { colorscheme = { "cuteheart" } }, -- for the window of the first installation
+})
 
 require("cuteheart.keymaps")

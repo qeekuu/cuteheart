@@ -4,6 +4,12 @@ opt.number = true           -- Show line numbers
 -- opt.relativenumber = true-- Show relative line numbers
 opt.cursorline = true	    -- Light the cursor line
 opt.mouse = "a"             -- Enable mouse support
+opt.guicursor = {           -- Cursor shapes per mode, in the color of the Cursor group
+  "n-v-c-sm:block-Cursor",
+  "i-ci-ve:ver25-Cursor",
+  "r-cr-o:hor20-Cursor",
+  "t:block-blinkon500-blinkoff500-TermCursor",
+}
 opt.clipboard = "unnamedplus" -- copy to system storage
 
 opt.autoindent = true       -- Enable automatic indentation
