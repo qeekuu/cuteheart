@@ -21,7 +21,10 @@ return {
     "williamboman/mason-lspconfig.nvim",
 	config = function()
 	  require("mason-lspconfig").setup({
-        ensure_installed = { "lua_ls", "clangd", "ts_ls", "texlab", "html", "cssls", "tailwindcss", "eslint", "jdtls", "csharp_ls", "pyright" },
+        ensure_installed = {
+          "lua_ls", "clangd", "ts_ls", "texlab", "html", "cssls", "tailwindcss", "eslint", "jdtls", "pyright",
+          "csharp_ls@0.28.0", -- the last version for .NET 10, newer ones need .NET 11
+        },
 		automatic_enable = { exclude = { "jdtls" } }, -- nvim-jdtls starts it, see ftplugin/java.lua
 	  })
 	end,
