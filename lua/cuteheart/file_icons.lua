@@ -65,7 +65,7 @@ function M.apply()
   local function paint(icon)
     if icon.name then
       local color = chosen[icon.name] or M.closest(icon.color or "")
-      vim.api.nvim_set_hl(0, "DevIcon" .. icon.name, { fg = palette[color] })
+      require("cuteheart.highlight").set("DevIcon" .. icon.name, { fg = palette[color] })
     end
   end
   for _, icon in pairs(devicons.get_icons()) do

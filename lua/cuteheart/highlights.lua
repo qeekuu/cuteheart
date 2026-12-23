@@ -411,9 +411,10 @@ function M.load(variant, name)
   vim.cmd("highlight clear")
   vim.g.colors_name = name
 
+  local set = require("cuteheart.highlight").set
   for _, section in ipairs({ editor, syntax, treesitter, lsp, plugins, cuteheart }) do
     for group, style in pairs(section(p)) do
-      vim.api.nvim_set_hl(0, group, style)
+      set(group, style)
     end
   end
   terminal(p)

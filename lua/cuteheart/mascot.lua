@@ -137,7 +137,7 @@ end
 
 local function highlight(fg, bg)
   local name = "CuteheartPixel" .. fg:sub(2) .. (bg and "On" .. bg:sub(2) or "")
-  vim.api.nvim_set_hl(0, name, { fg = fg, bg = bg })
+  require("cuteheart.highlight").set(name, { fg = fg, bg = bg })
   return name
 end
 
@@ -183,7 +183,7 @@ function M.backgrounds(rows, colors)
       end
       if colors[pixel] then
         local name = "CuteheartBackground" .. colors[pixel]:sub(2)
-        vim.api.nvim_set_hl(0, name, { bg = colors[pixel] })
+        require("cuteheart.highlight").set(name, { bg = colors[pixel] })
         table.insert(line, { 2 * (x - 1), 2 * last, name })
       end
       x = last + 1
