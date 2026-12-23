@@ -18,3 +18,4 @@ require("lazy").setup("plugins", {
 })
 
 require("cuteheart.keymaps")
+require("cuteheart.start").setup()

@@ -87,6 +87,7 @@ local function is_file()
 end
 
 local plugin_names = {
+  cuteheart = "Start screen",
   NvimTree = "File tree",
   lazy = "lazy.nvim",
   mason = "mason.nvim",

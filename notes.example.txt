@@ -1,0 +1,6 @@
+# Your own notes for the start screen.
+# Copy this file to notes.txt and write one note per line.
+# Lines that start with # are comments. Git ignores notes.txt, so it stays yours.
+
+You are doing better than you think.
+Call your grandma after this commit.

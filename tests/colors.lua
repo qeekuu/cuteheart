@@ -50,6 +50,7 @@ local decorative = {
   Whitespace = true,
   CuteheartHeart = true,
   CuteheartMuted = true,
+  CuteheartStartSelectedKey = true, -- one bold letter as in the design, 4.2:1 in Kiss
   ["@markup.heading.1.delimiter.vimdoc"] = true,
   ["@markup.heading.2.delimiter.vimdoc"] = true,
 }

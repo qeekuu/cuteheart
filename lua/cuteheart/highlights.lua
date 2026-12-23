@@ -317,7 +317,7 @@ local function plugins(p)
   }
 end
 
--- Our own groups, all for the statusline
+-- Our own groups: the statusline and the start screen
 local function cuteheart(p)
   return {
     CuteheartName = { fg = p.text, bg = p.rose, bold = true },
@@ -327,6 +327,16 @@ local function cuteheart(p)
     CuteheartChanged = { fg = p.statusline_coral, bg = p.rose, bold = true },
     CuteheartRemoved = { fg = p.statusline_red, bg = p.rose, bold = true },
     CuteheartWarning = { fg = p.warning, bg = p.rose, bold = true },
+
+    CuteheartStartText = { fg = p.text },
+    CuteheartStartNote = { fg = p.text, bold = true },
+    CuteheartStartMuted = { fg = p.ash },
+    CuteheartStartKey = { fg = p.raspberry, bold = true },
+    CuteheartStartFrame = { fg = p.raspberry },
+    CuteheartStartButton = { fg = p.powder, bg = p.raspberry, bold = true },
+    CuteheartStartSelected = { fg = p.text, bg = p.rose, bold = true },
+    CuteheartStartSelectedKey = { fg = p.raspberry, bg = p.rose, bold = true },
+    CuteheartStartCursor = { blend = 100, nocombine = true }, -- invisible, see :help tui-cursor-shape
   }
 end
 
