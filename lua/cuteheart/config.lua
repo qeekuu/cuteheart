@@ -13,6 +13,9 @@ return {
   -- Three small hearts float up when you save a file
   save_hearts = true,
 
+  -- Copied text turns pink for a moment
+  yank_flash = true,
+
   -- The screen with the heart when Neovim starts without a file
   start_screen = true,
 

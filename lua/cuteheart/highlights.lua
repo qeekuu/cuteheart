@@ -352,6 +352,7 @@ local function cuteheart(p)
     CuteheartBackdrop = { bg = p.powder },
     CuteheartUnderline = { underline = true },
     CuteheartSelected = { fg = p.text },
+    CuteheartYank = { fg = p.text, bg = p.ribbon },
     CuteheartSaveHeart = { fg = p.raspberry },
     CuteheartSaveHeartFading = { fg = p.ribbon },
     CuteheartErrorBorder = { fg = p.error, bg = p.blush },
