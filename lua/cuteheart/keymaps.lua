@@ -23,3 +23,6 @@ map('n', "gd", "<cmd>lua vim.lsp.buf.definition()<CR>", { desc = "Go to definiti
 
 -- Show errors
 map('n', "ge", "<cmd>lua vim.diagnostic.open_float()<CR>", { desc = "Show error details" })
+
+-- Switch between Kiss (light) and Cherry (dark) until Neovim closes
+map('n', '<leader>k', function() require("cuteheart.variant").toggle() end, { desc = "Switch Kiss / Cherry" })

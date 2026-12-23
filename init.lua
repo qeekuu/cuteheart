@@ -1,5 +1,5 @@
 require("cuteheart.options")
-vim.cmd.colorscheme("cuteheart") -- before the plugins, so they start in the right colors
+require("cuteheart.variant").start() -- before the plugins, so they start in the right colors
 
 -- Plugin Management (Lazy.nvim)
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
