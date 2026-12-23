@@ -27,22 +27,32 @@ return {
 	vim.keymap.set("n", "<C-f>", ":NvimTreeToggle<CR>", { silent = true })
     end,
   },
-	-- Treesitter for better syntax highlighting and indentation
-	{
-  "nvim-treesitter/nvim-treesitter",
-  build = ":TSUpdate",
-  config = function()
-    -- Try to load the module safely
-    local ok, configs = pcall(require, "nvim-treesitter.configs")
-    if ok then
-      configs.setup({
-        ensure_installed = { "javascript", "typescript", "tsx", "html", "css", "lua", "json", "rust", "toml", "c_sharp" },
-        highlight = { enable = true },
-        indent = { enable = true },
+	-- Treesitter for better syntax highlighting
+  {
+    "nvim-treesitter/nvim-treesitter",
+    lazy = false, -- the plugin does not support lazy loading
+    build = ":TSUpdate",
+    config = function()
+      -- Installing needs the tree-sitter CLI (0.26.1 or newer) and a C compiler
+      if vim.fn.executable("tree-sitter") == 1 then
+        require("nvim-treesitter").install({
+          "javascript", "typescript", "tsx", "html", "css", "json", "toml",
+          "rust", "java", "scala", "c", "cpp", "c_sharp", "lua", "python",
+        }, { max_jobs = 2 }) -- big parsers need a lot of memory to compile
+      else
+        vim.notify("tree-sitter CLI not found, no new parsers will be installed", vim.log.levels.WARN)
+      end
+
+      -- Neovim does not start Treesitter by itself for most languages.
+      -- pcall: filetypes without a parser keep the regular syntax highlighting.
+      vim.api.nvim_create_autocmd("FileType", {
+        group = vim.api.nvim_create_augroup("cuteheart-treesitter", { clear = true }),
+        callback = function(args)
+          pcall(vim.treesitter.start, args.buf)
+        end,
       })
-    end
-  end,
-},
+    end,
+  },
   {
 	"m4xshen/autoclose.nvim",
 	config = function()
