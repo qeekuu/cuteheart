@@ -7,6 +7,9 @@ return {
   -- The big faint heart behind the code. :CuteheartMascot switches it for this session.
   heart_behind_code = true,
 
+  -- That heart is sad while the file has errors
+  moods = true,
+
   -- The screen with the heart when Neovim starts without a file
   start_screen = true,
 

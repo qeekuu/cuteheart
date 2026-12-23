@@ -11,7 +11,7 @@ M.MIN_WIDTH, M.MIN_HEIGHT = 70, 24 -- of the code window
 
 local enabled = false
 local host -- the code window with the heart
-local heart = {} -- { buf, win, drawn }
+local heart = {} -- { buf, win, drawn, mood }
 
 local function is_code(win)
   if not vim.api.nvim_win_is_valid(win) or vim.api.nvim_win_get_config(win).relative ~= "" then
@@ -37,6 +37,15 @@ local function code_height(win)
   return vim.api.nvim_win_get_height(win) - vim.fn.getwininfo(win)[1].winbar
 end
 
+-- Sad as long as there is an error, warnings do not count. While you type, the heart
+-- can only cheer up: unfinished code is full of errors, so they wait for Normal mode.
+local function find_mood()
+  local errors = vim.diagnostic.count(vim.api.nvim_win_get_buf(host), { severity = vim.diagnostic.severity.ERROR })
+  local sad = config.moods and next(errors) ~= nil
+  local typing = vim.api.nvim_get_mode().mode:sub(1, 1) == "i"
+  return sad and (heart.mood == "sad" or not typing) and "sad" or "happy"
+end
+
 local function close()
   if heart.win and vim.api.nvim_win_is_valid(heart.win) then
     vim.api.nvim_win_close(heart.win, true)
@@ -57,6 +66,7 @@ local function draw(rows, name)
   for y = 1, #rows do
     lines[y] = (" "):rep(2 * #rows[y])
   end
+  vim.api.nvim_buf_clear_namespace(heart.buf, namespace, 0, -1)
   vim.api.nvim_buf_set_lines(heart.buf, 0, -1, false, lines)
   for y, runs in ipairs(mascot.backgrounds(rows, mascot.colors)) do
     for _, run in ipairs(runs) do
@@ -75,8 +85,9 @@ local function update()
 
   local hat = require("cuteheart.start").scene(os.date("*t") --[[@as osdate]], config.holidays).hat
   hat = hat and height >= #mascot.sprites.happy + mascot.HAT_ABOVE
-  local rows = mascot.heart("happy", hat)
-  draw(rows, hat and "hat" or "heart")
+  heart.mood = find_mood()
+  local rows = mascot.heart(heart.mood, hat)
+  draw(rows, heart.mood .. (hat and " with a hat" or ""))
 
   -- Halfway down, and right of the middle, where the lines of code are usually over.
   -- Counted from the bottom, because the bar with the file name is at the top.
@@ -137,6 +148,14 @@ function M.setup()
     { "VimEnter", "WinEnter", "WinClosed", "WinResized", "VimResized", "TabEnter", "BufWinEnter", "FileType", "TermOpen", "CmdwinLeave" },
     { group = group, callback = request }
   )
+  vim.api.nvim_create_autocmd({ "DiagnosticChanged", "InsertLeave" }, {
+    group = group,
+    callback = function()
+      if heart.win and host and vim.api.nvim_win_is_valid(host) and find_mood() ~= heart.mood then
+        request()
+      end
+    end,
+  })
   vim.api.nvim_create_autocmd("OptionSet", { group = group, pattern = { "diff", "winbar", "termguicolors" }, callback = request })
   vim.api.nvim_create_autocmd("ColorScheme", {
     group = group,

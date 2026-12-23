@@ -42,12 +42,12 @@ equal("holidays off", start.scene({ month = 12, day = 24, hour = 10 }, false).gr
 equal("holidays off, hat", start.scene({ month = 12, day = 24, hour = 10 }, false).hat, false)
 
 -- Sprites
-for name, size in pairs({ happy = { 32, 22 }, asleep = { 32, 22 }, hat = { 32, 9 }, logo = { 35, 7 } }) do
+for name, size in pairs({ happy = { 32, 22 }, sad = { 32, 22 }, asleep = { 32, 22 }, hat = { 32, 9 }, logo = { 35, 7 } }) do
   local rows = mascot.sprites[name]
   equal(name .. " height", #rows, size[2])
   for y, row in ipairs(rows) do
     equal(("%s row %d width"):format(name, y), #row, size[1])
-    equal(("%s row %d colors"):format(name, y), row:find("[^.BplPdrRDow#]"), nil)
+    equal(("%s row %d colors"):format(name, y), row:find("[^.BplPdrtRDow#]"), nil)
   end
 end
 equal("heart lines", #mascot.half_blocks(mascot.heart("happy", false), mascot.colors), 11)

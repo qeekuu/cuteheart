@@ -11,6 +11,7 @@ M.colors = {
   ["#"] = "#4d1f36",
   w = "#fff4f8",
   r = "#d9487f",
+  t = "#8ec5f0", -- a tear
   R = "#d7263d",
   D = "#a3172b",
   o = "#d79ab2",
@@ -33,6 +34,30 @@ M.sprites = {
     "....Bpprrrppppp##ppppprrrpdB....",
     ".....BpppppppppppppppppppdB.....",
     "......BBpppppppppppppppdBB......",
+    "........BpppppppppppppdB........",
+    ".........BpppppppppppdB.........",
+    "..........BBpppppppdBB..........",
+    "............BpppppdB............",
+    ".............BpppdB.............",
+    "..............BpdB..............",
+    "...............BB...............",
+  },
+  sad = {
+    ".....BBBBB............BBBBB.....",
+    "..BBBpppppBBB......BBBpppppBBB..",
+    ".BppppplllppdB....BppppppppppdB.",
+    ".BppplllpppppdB..BpppppppppppdB.",
+    "BpppllpppppppppBBpppppppppppppdB",
+    "BppllpppppppppppppppppppppppppdB",
+    "Bpplppppppp#pppppppp#pppppppppdB",
+    ".Bppppppp##pppppppppp##ppppppdB.",
+    ".BpppppppppppppppppppppppppppdB.",
+    "..Bppppppp##pppppppp##ppppppdB..",
+    "..Bpppppppw#ppppppppw#ppppppdB..",
+    "...BpppppppppppppppppppppppdB...",
+    "....Bpprrtppppp##ppppprrrpdB....",
+    ".....Bppptpppp#pp#pppppppdB.....",
+    "......BBptpppppppppppppdBB......",
     "........BpppppppppppppdB........",
     ".........BpppppppppppdB.........",
     "..........BBpppppppdBB..........",
@@ -90,7 +115,7 @@ M.sprites = {
 -- The hat starts this many pixels above the heart and covers its top
 M.HAT_ABOVE = 6
 
----@param mood "happy"|"asleep"
+---@param mood "happy"|"sad"|"asleep"
 ---@param hat boolean
 ---@return string[] rows of pixels, HAT_ABOVE more of them with the hat
 function M.heart(mood, hat)
