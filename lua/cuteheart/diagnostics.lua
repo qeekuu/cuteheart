@@ -1,6 +1,7 @@
 -- How errors, warnings and hints look in the code and in the window of `ge`
 local icons = require("cuteheart.icons")
 local severity = vim.diagnostic.severity
+local M = {}
 
 local symbols = {
   [severity.ERROR] = icons.heart_broken,
@@ -9,7 +10,8 @@ local symbols = {
   [severity.HINT] = icons.hint,
 }
 
-local function icon(diagnostic)
+---@param diagnostic { severity: integer }
+function M.icon(diagnostic)
   return symbols[diagnostic.severity]
 end
 
@@ -35,7 +37,7 @@ local function float()
     prefix = "",
     -- The icon is a part of the text, so the next lines can start under the text
     format = function(diagnostic)
-      local text = icon(diagnostic) .. " " .. diagnostic.message:gsub("\n", "\n  ")
+      local text = M.icon(diagnostic) .. " " .. diagnostic.message:gsub("\n", "\n  ")
       return origin(diagnostic) ~= "" and text .. "\n  " or text
     end,
     suffix = function(diagnostic)
@@ -52,8 +54,10 @@ vim.diagnostic.config({
     spacing = 2,
     -- Only the most serious message of a line is shown, so only its icon too
     prefix = function(diagnostic, i, total)
-      return i == total and icon(diagnostic) or ""
+      return i == total and M.icon(diagnostic) or ""
     end,
   },
   float = float,
 })
+
+return M

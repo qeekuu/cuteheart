@@ -79,7 +79,7 @@ local plugin_names = {
   mason = "mason.nvim",
   lazygit = "Lazygit",
   undotree = "Undo history",
-  UndotreeDiff = "Undo history",
+  UndotreeDiff = "Changes",
   checkhealth = "Health",
   qf = "Quickfix",
 }
@@ -151,9 +151,21 @@ local function is_file_window(win)
   return buftype == "" or buftype == "acwrite" or buftype == "terminal"
 end
 
--- Name above the current window. Empty, so no bar at all, for plugin windows
--- and when there is only one file window.
+-- Windows of plugins with a title above them. The rest of the bar takes its
+-- color from the window, so these need PANEL in their 'winhighlight'.
+local panels = { trouble = true, undotree = true, UndotreeDiff = true }
+M.PANEL = "WinBar:CuteheartPanelTitle,WinBarNC:CuteheartPanelTitle"
+
+local function is_panel()
+  return panels[vim.bo.filetype] and vim.api.nvim_win_get_config(0).relative == ""
+end
+
+-- Name above the current window. Empty, so no bar at all, for other plugin
+-- windows and when there is only one file window.
 function M.window_name()
+  if is_panel() then
+    return M.name()
+  end
   local windows = vim.tbl_filter(is_file_window, vim.api.nvim_tabpage_list_wins(0))
   if #windows < 2 or not vim.list_contains(windows, vim.api.nvim_get_current_win()) then
     return ""
@@ -162,7 +174,10 @@ function M.window_name()
 end
 
 local function window_bar(group)
-  return { lualine_c = { { M.window_name, color = group, padding = { left = 2, right = 1 } } } }
+  local function color()
+    return is_panel() and "CuteheartPanelTitle" or group
+  end
+  return { lualine_c = { { M.window_name, color = color, padding = { left = 2, right = 1 } } } }
 end
 
 -- Colors are highlight groups from highlights.lua, so they follow the variant

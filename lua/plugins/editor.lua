@@ -91,7 +91,7 @@ return {
 		"folke/trouble.nvim",
 		dependencies = { "nvim-tree/nvim-web-devicons" },
 		config = function()
-			require("trouble").setup()
+			require("cuteheart.trouble").setup()
 			vim.keymap.set('n', '<leader>t', '<cmd>Trouble diagnostics toggle<CR>', { desc = "Problems" })
 		end,
 	},
@@ -100,7 +100,9 @@ return {
 		"jiaoshijie/undotree",
 		dependencies = { "nvim-lua/plenary.nvim" },
 		config = function()
-			require("undotree").setup()
+			-- The changes below the history, both on the left
+			require("undotree").setup({ float_diff = false, layout = "left_left_bottom", window = { height = 0.5 } })
+			require("cuteheart.undo_history").setup()
 			vim.keymap.set('n', '<leader>u', "<cmd>lua require('undotree').toggle()<CR>", { desc = "Undo history" })
 		end,
 	},
@@ -109,7 +111,7 @@ return {
 		"folke/todo-comments.nvim",
 		dependencies = { "nvim-lua/plenary.nvim" },
 		config = function()
-			require("todo-comments").setup()
+			require("todo-comments").setup({ signs = false }) -- the sign column is for git
 			vim.keymap.set('n', '<leader>T', '<cmd>TodoTrouble<CR>', { desc = "TODO list" })
 		end,
 	},

@@ -267,7 +267,8 @@ local function plugins(p)
     CmpItemMenu = { fg = p.ash },
 
     -- trouble. Its own groups link to the regular ones, only the count is special
-    TroubleCount = { fg = p.text, bg = p.rose, bold = true },
+    TroubleCount = { fg = p.text, bg = p.ribbon, bold = true },
+    TroubleFilename = { fg = p.text, bold = true },
     TroubleText = { fg = p.text },
     TroubleCode = { fg = p.ash },
     TroubleIconFile = { fg = p.text },
@@ -305,9 +306,8 @@ local function plugins(p)
     GitSignsCurrentLineBlame = { fg = p.ash, italic = true },
 
     -- undotree
-    UndotreeNode = { fg = p.raspberry },
-    UndotreeSeq = { fg = p.violet },
-    UndotreeCurrent = { fg = p.raspberry, bold = true },
+    UndotreeSeq = { fg = p.text },
+    UndotreeCurrent = { fg = p.text, bold = true },
     UndotreeTimeStamp = { fg = p.ash },
     UndotreeSaved = { fg = p.mint, bold = true },
     UndotreeBranch = { fg = p.ash },
@@ -331,12 +331,25 @@ local function plugins(p)
       groups["GitSignsStaged" .. change .. place] = { fg = p.ash }
     end
   end
+  -- todo-comments
+  local tags = {
+    TODO = p.raspberry, NOTE = p.mint, FIX = p.error, HACK = p.coral,
+    PERF = p.violet, WARN = p.warning, TEST = p.info,
+  }
+  for tag, color in pairs(tags) do
+    groups["TodoBg" .. tag] = { fg = p.powder, bg = color, bold = true }
+    groups["TodoFg" .. tag] = { fg = color }
+    groups["TodoSign" .. tag] = { fg = color }
+  end
   return groups
 end
 
 -- Our own groups: the error window, the statusline and the start screen
 local function cuteheart(p)
   return {
+    CuteheartPanelTitle = { fg = p.raspberry, bg = p.blush, bold = true },
+    CuteheartUndoHeart = { fg = p.raspberry },
+    CuteheartPanelSelected = { bg = p.ribbon },
     CuteheartBackdrop = { bg = p.powder },
     CuteheartUnderline = { underline = true },
     CuteheartSelected = { fg = p.text },
