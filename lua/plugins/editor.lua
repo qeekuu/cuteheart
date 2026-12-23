@@ -124,6 +124,7 @@ return {
     "folke/which-key.nvim",
     event = "VeryLazy",
     opts = {
+      win = { border = "rounded" },
       expand = 1, -- show a group with a single keymap as that keymap
       spec = {
         { "<leader>f", group = "Find" },

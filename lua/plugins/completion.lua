@@ -21,6 +21,14 @@ return {
           ["<Tab>"] = cmp.mapping.confirm({ select = true}),
 		  ["<C-Space>"] = cmp.mapping.complete(),
 		}),
+		window = {
+		  completion = cmp.config.window.bordered({
+			winhighlight = "Normal:Pmenu,FloatBorder:PmenuBorder,CursorLine:PmenuSel,Search:None",
+		  }),
+		  documentation = cmp.config.window.bordered({
+			winhighlight = "Normal:NormalFloat,FloatBorder:FloatBorder,Search:None",
+		  }),
+		},
 		sources = {
           { name = "nvim_lsp" },
 		  { name = "luasnip" },
@@ -28,6 +36,7 @@ return {
 		  { name = "path" },
 		},
 	  })
+	  require("cuteheart.completion").setup()
 	end,
   },
 -- GithubCopilot

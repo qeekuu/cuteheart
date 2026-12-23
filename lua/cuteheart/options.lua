@@ -12,6 +12,7 @@ opt.guicursor = {           -- Cursor shapes per mode, in the color of the Curso
   "t:block-blinkon500-blinkoff500-TermCursor",
 }
 opt.winborder = "rounded"   -- Frame of floating windows
+opt.pumborder = "rounded"   -- Frame of the command-line completion
 opt.fillchars = {           -- Thick lines between windows
   vert = "┃", horiz = "━", horizup = "┻", horizdown = "┳",
   vertleft = "┫", vertright = "┣", verthoriz = "╋",
