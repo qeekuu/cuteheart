@@ -1,24 +1,23 @@
+if vim.fn.has("nvim-0.12") == 0 then
+  vim.api.nvim_echo({ { "cuteheart needs Neovim 0.12 or newer", "ErrorMsg" } }, true, {})
+  return
+end
+
 require("cuteheart.options")
 require("cuteheart.diagnostics")
 require("cuteheart.variant").start() -- before the plugins, so they start in the right colors
 
 -- Plugin Management (Lazy.nvim)
-local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-
-if not (vim.uv or vim.loop).fs_stat(lazypath) then
-    vim.fn.system({
-      "git", "clone", "--filter=blob:none",
-      "https://github.com/folke/lazy.nvim.git",
-      "--branch=stable", lazypath,
-    })
+if not require("cuteheart.bootstrap")() then
+  return
 end
-vim.opt.rtp:prepend(lazypath) -- Adds the downloaded manager to Neovim's runtimepath
 
 require("cuteheart.backdrop").setup() -- lazy.nvim may open its window right away
 
 local icons = require("cuteheart.icons")
 require("lazy").setup("plugins", {
   install = { colorscheme = { "cuteheart" } }, -- for the window of the first installation
+  rocks = { enabled = false }, -- no plugin here needs luarocks
   ui = {
     border = "rounded",
     backdrop = 100, -- off, cuteheart.backdrop dims the editor and leaves the statusline bright
