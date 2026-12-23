@@ -141,4 +141,31 @@ function M.half_blocks(rows, colors)
   return lines
 end
 
+-- One pixel is a background two columns wide, for the heart behind the code
+---@param rows string[]
+---@param colors table<string, string>
+---@return { [1]: integer, [2]: integer, [3]: string }[][] lines of { from, to, highlight }
+function M.backgrounds(rows, colors)
+  local lines = {}
+  for y, row in ipairs(rows) do
+    local line = {}
+    local x = 1
+    while x <= #row do
+      local pixel = row:sub(x, x)
+      local last = x
+      while row:sub(last + 1, last + 1) == pixel do
+        last = last + 1
+      end
+      if colors[pixel] then
+        local name = "CuteheartBackground" .. colors[pixel]:sub(2)
+        vim.api.nvim_set_hl(0, name, { bg = colors[pixel] })
+        table.insert(line, { 2 * (x - 1), 2 * last, name })
+      end
+      x = last + 1
+    end
+    lines[y] = line
+  end
+  return lines
+end
+
 return M
