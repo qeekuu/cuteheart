@@ -317,6 +317,19 @@ local function plugins(p)
   }
 end
 
+-- Our own groups, all for the statusline
+local function cuteheart(p)
+  return {
+    CuteheartName = { fg = p.text, bg = p.rose, bold = true },
+    CuteheartHeart = { fg = p.raspberry, bg = p.rose },
+    CuteheartMuted = { fg = p.ash, bg = p.rose },
+    CuteheartAdded = { fg = p.statusline_mint, bg = p.rose, bold = true },
+    CuteheartChanged = { fg = p.statusline_coral, bg = p.rose, bold = true },
+    CuteheartRemoved = { fg = p.statusline_red, bg = p.rose, bold = true },
+    CuteheartWarning = { fg = p.warning, bg = p.rose, bold = true },
+  }
+end
+
 -- Lazygit and shell output in the built-in terminal depend on these
 local function terminal(p)
   local dark = p.background == "dark"
@@ -329,6 +342,11 @@ local function terminal(p)
     vim.g["terminal_color_" .. i] = color
     vim.g["terminal_color_" .. i + 8] = color
   end
+end
+
+---@return "kiss"|"cherry"
+function M.variant()
+  return vim.o.background == "light" and "kiss" or "cherry"
 end
 
 ---@param variant "kiss"|"cherry"
@@ -344,7 +362,7 @@ function M.load(variant, name)
   vim.cmd("highlight clear")
   vim.g.colors_name = name
 
-  for _, section in ipairs({ editor, syntax, treesitter, lsp, plugins }) do
+  for _, section in ipairs({ editor, syntax, treesitter, lsp, plugins, cuteheart }) do
     for group, style in pairs(section(p)) do
       vim.api.nvim_set_hl(0, group, style)
     end

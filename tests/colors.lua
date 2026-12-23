@@ -43,11 +43,13 @@ local function is_internal(group)
   return group:find("^RedrawDebug") or group:find("Shadow")
 end
 
--- Not letters: hidden or decorative on purpose
+-- Not letters: icons, or hidden on purpose
 local decorative = {
   EndOfBuffer = true,
   NvimTreeEndOfBuffer = true,
   Whitespace = true,
+  CuteheartHeart = true,
+  CuteheartMuted = true,
   ["@markup.heading.1.delimiter.vimdoc"] = true,
   ["@markup.heading.2.delimiter.vimdoc"] = true,
 }

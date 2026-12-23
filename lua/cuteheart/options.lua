@@ -10,6 +10,7 @@ opt.guicursor = {           -- Cursor shapes per mode, in the color of the Curso
   "r-cr-o:hor20-Cursor",
   "t:block-blinkon500-blinkoff500-TermCursor",
 }
+opt.showmode = false        -- The statusline shows the mode
 opt.clipboard = "unnamedplus" -- copy to system storage
 
 opt.autoindent = true       -- Enable automatic indentation
