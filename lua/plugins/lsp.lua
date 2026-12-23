@@ -13,6 +13,7 @@ return {
 	  require("mason-lspconfig").setup({
         ensure_installed = { "lua_ls", "clangd", "ts_ls", "texlab", "html", "cssls", "tailwindcss", "eslint", "jdtls", "csharp_ls" },
 		automatic_installation = true,
+		automatic_enable = { exclude = { "jdtls" } }, -- nvim-jdtls starts it, see ftplugin/java.lua
 	  })
 	end,
   },
@@ -58,52 +59,11 @@ return {
 		end
 	end,
   },
--- Java LSP
-	-- {
-		-- "mfussenegger/nvim-jdtls",
-		-- ft = { "java" }, -- Load olny for .java files
-		-- config = function()	
-			-- local config = {
-				-- cmd = { vim.fn.stdpath("data") .. "/mason/bin/jdtls" },
-				-- root_dir = vim.fs.dirname(
-					-- vim.fs.find({ "gradlew", "mvnw", "pom.xml", "build.gradle", ".git" }, { upward = true })[1]
-				-- ),
-			-- }
-			-- require("jdtls").start_or_attach(config)
-		-- end,
-	-- },
-{
-  "mfussenegger/nvim-jdtls",
-  ft = { "java" },
-  config = function()
-    local lombok_path = vim.fn.expand("~/.local/share/nvim/lombok/lombok.jar")
-    
-    local config = {
-      cmd = {
-        "java",
-        "-Declipse.application=org.eclipse.jdt.ls.core.id1",
-        "-Dosgi.bundles.defaultStartLevel=4",
-        "-Declipse.product=org.eclipse.jdt.ls.core.product",
-        "-Dlog.protocol=true",
-        "-Dlog.level=ALL",
-        "-Xmx1g",
-        "--add-modules=ALL-SYSTEM",
-        "--add-opens", "java.base/java.util=ALL-UNNAMED",
-        "--add-opens", "java.base/java.lang=ALL-UNNAMED",
-        
-        "-javaagent:" .. lombok_path,
-        
-        "-jar", vim.fn.glob(vim.fn.stdpath("data") .. "/mason/packages/jdtls/plugins/org.eclipse.equinox.launcher_*.jar"),
-        
-        "-configuration", vim.fn.stdpath("data") .. "/mason/packages/jdtls/config_linux",
-        
-        "-data", vim.fn.expand("~/.cache/jdtls-workspace")
-      },
-      root_dir = require("jdtls.setup").find_root({ "gradlew", "mvnw", "pom.xml", "build.gradle", ".git" }),
-    }
-    require("jdtls").start_or_attach(config)
-  end,
-},
+-- Java LSP, started from ftplugin/java.lua
+  {
+    "mfussenegger/nvim-jdtls",
+    ft = { "java" },
+  },
 -- Scala LSP
 	{
 		"scalameta/nvim-metals",
