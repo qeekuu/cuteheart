@@ -2,21 +2,7 @@
 -- meter, names of plugin windows, and hiding parts when there is little room.
 local M = {}
 
--- Nerd Font icons, written as code points so they survive any editor
-local icons = {
-  heart = vim.fn.nr2char(0xF02D1),
-  heart_half = vim.fn.nr2char(0xF06DE),
-  heart_outline = vim.fn.nr2char(0xF02D5),
-  heart_plus = vim.fn.nr2char(0xF142E),
-  heart_multiple = vim.fn.nr2char(0xF0A56),
-  heart_circle = vim.fn.nr2char(0xF0971),
-  heart_broken = vim.fn.nr2char(0xF02D4),
-  prompt = vim.fn.nr2char(0xF120),
-  branch = vim.fn.nr2char(0xF418),
-  warning = vim.fn.nr2char(0xF0026),
-  round_right = vim.fn.nr2char(0xE0B4),
-  round_left = vim.fn.nr2char(0xE0B6),
-}
+local icons = require("cuteheart.icons")
 
 local modes = {
   normal = { label = "NORMAL", icon = icons.heart },

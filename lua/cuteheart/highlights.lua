@@ -317,9 +317,13 @@ local function plugins(p)
   }
 end
 
--- Our own groups: the statusline and the start screen
+-- Our own groups: the error window, the statusline and the start screen
 local function cuteheart(p)
   return {
+    CuteheartErrorBorder = { fg = p.error, bg = p.blush },
+    CuteheartErrorTitle = { fg = p.error, bg = p.blush, bold = true },
+    CuteheartFloatMuted = { fg = p.ash, bg = p.blush },
+
     CuteheartName = { fg = p.text, bg = p.rose, bold = true },
     CuteheartHeart = { fg = p.raspberry, bg = p.rose },
     CuteheartMuted = { fg = p.ash, bg = p.rose },

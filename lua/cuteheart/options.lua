@@ -10,6 +10,11 @@ opt.guicursor = {           -- Cursor shapes per mode, in the color of the Curso
   "r-cr-o:hor20-Cursor",
   "t:block-blinkon500-blinkoff500-TermCursor",
 }
+opt.winborder = "rounded"   -- Frame of floating windows
+opt.fillchars = {           -- Thick lines between windows
+  vert = "┃", horiz = "━", horizup = "┻", horizdown = "┳",
+  vertleft = "┫", vertright = "┣", verthoriz = "╋",
+}
 opt.showmode = false        -- The statusline shows the mode
 opt.clipboard = "unnamedplus" -- copy to system storage
 

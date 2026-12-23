@@ -311,7 +311,7 @@ function M.open(win)
   for option, value in pairs({
     number = false, relativenumber = false, cursorline = false, wrap = false, list = false,
     spell = false, signcolumn = "no", foldcolumn = "0", colorcolumn = "", statuscolumn = "",
-    fillchars = "eob: ", scrolloff = 0, sidescrolloff = 0,
+    fillchars = vim.o.fillchars .. ",eob: ", scrolloff = 0, sidescrolloff = 0,
   }) do
     vim.wo[win][0][option] = value -- only for this buffer in this window
   end
