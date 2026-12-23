@@ -11,9 +11,9 @@ return {
 		},
 		config = function()
 			local builtin = require("telescope.builtin")
-			vim.keymap.set('n', '<leader>ff', builtin.find_files)		-- search for files
-			vim.keymap.set('n', '<leader>fg', builtin.live_grep)		-- search for text
-			vim.keymap.set('n', '<leader>fb', builtin.buffers)			-- buffers list
+			vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = "Find files" })
+			vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = "Search in files" })
+			vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = "Open buffers" })
 
 			require("telescope").setup({
 				extensions = {
@@ -30,7 +30,7 @@ return {
 					path = vim.fn.expand('%:p:h'),
 					select_buffer = true,
 				})
-			end)
+			end, { desc = "File browser" })
 		end,
 	},
 }

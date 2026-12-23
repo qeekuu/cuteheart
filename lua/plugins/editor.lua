@@ -24,7 +24,7 @@ return {
 	  git_ignored = false, -- show files ignored by .gitignore
 	}
       })
-	vim.keymap.set("n", "<C-f>", ":NvimTreeToggle<CR>", { silent = true })
+	vim.keymap.set("n", "<C-f>", ":NvimTreeToggle<CR>", { silent = true, desc = "File tree" })
     end,
   },
 	-- Treesitter for better syntax highlighting
@@ -87,7 +87,7 @@ return {
 		dependencies = { "nvim-tree/nvim-web-devicons" },
 		config = function()
 			require("trouble").setup()
-			vim.keymap.set('n', '<leader>t', '<cmd>Trouble diagnostics toggle<CR>')
+			vim.keymap.set('n', '<leader>t', '<cmd>Trouble diagnostics toggle<CR>', { desc = "Problems" })
 		end,
 	},
 -- Undotree
@@ -96,7 +96,7 @@ return {
 		dependencies = { "nvim-lua/plenary.nvim" },
 		config = function()
 			require("undotree").setup()
-			vim.keymap.set('n', '<leader>u', "<cmd>lua require('undotree').toggle()<CR>")
+			vim.keymap.set('n', '<leader>u', "<cmd>lua require('undotree').toggle()<CR>", { desc = "Undo history" })
 		end,
 	},
 -- TODO comments
@@ -105,7 +105,24 @@ return {
 		dependencies = { "nvim-lua/plenary.nvim" },
 		config = function()
 			require("todo-comments").setup()
-			vim.keymap.set('n', '<leader>T', '<cmd>TodoTrouble<CR>') -- all TODO list
+			vim.keymap.set('n', '<leader>T', '<cmd>TodoTrouble<CR>', { desc = "TODO list" })
 		end,
 	},
+-- Add, change and delete surrounding pairs: ysiw", cs"', ds"
+  {
+    "kylechui/nvim-surround",
+    version = "^4.0.0",
+    event = "VeryLazy",
+  },
+-- Popup with the keys that can follow, for example after <leader>
+  {
+    "folke/which-key.nvim",
+    event = "VeryLazy",
+    opts = {
+      expand = 1, -- show a group with a single keymap as that keymap
+      spec = {
+        { "<leader>f", group = "Find" },
+      },
+    },
+  },
 }

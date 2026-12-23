@@ -21,7 +21,7 @@ return {
     "williamboman/mason-lspconfig.nvim",
 	config = function()
 	  require("mason-lspconfig").setup({
-        ensure_installed = { "lua_ls", "clangd", "ts_ls", "texlab", "html", "cssls", "tailwindcss", "eslint", "jdtls", "csharp_ls" },
+        ensure_installed = { "lua_ls", "clangd", "ts_ls", "texlab", "html", "cssls", "tailwindcss", "eslint", "jdtls", "csharp_ls", "pyright" },
 		automatic_enable = { exclude = { "jdtls" } }, -- nvim-jdtls starts it, see ftplugin/java.lua
 	  })
 	end,
@@ -73,12 +73,17 @@ return {
 	    vim.lsp.enable("goose")
 	  end
 
-		local other_servers = { "clangd", "ts_ls", "texlab", "html", "cssls", "tailwindcss", "eslint", "csharp_ls" }
+		local other_servers = { "clangd", "ts_ls", "texlab", "html", "cssls", "tailwindcss", "eslint", "csharp_ls", "pyright" }
 		for _, server in ipairs(other_servers) do
 		  vim.lsp.config(server, {})
 		  vim.lsp.enable(server)
 		end
 	end,
+  },
+-- LaTeX: compile with \ll, open the PDF with \lv. It also highlights .tex files.
+  {
+    "lervag/vimtex",
+    lazy = false, -- it loads itself only for LaTeX files
   },
 -- Java LSP, started from ftplugin/java.lua
   {

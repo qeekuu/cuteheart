@@ -40,10 +40,11 @@ return {
 				expr = true,
 				replace_keycodes = false,
 				silent = true,
+				desc = "Accept Copilot suggestion",
 			})
-			vim.keymap.set('i', '<M-n>', '<Plug>(copilot-suggest-next)')
-			vim.keymap.set('i', '<M-p>', '<Plug>(copilot-suggest-previous)')
-			vim.keymap.set('i', '<M-d>', "<Plug>(copilot-dismiss)")
+			vim.keymap.set('i', '<M-n>', '<Plug>(copilot-suggest-next)', { desc = "Next Copilot suggestion" })
+			vim.keymap.set('i', '<M-p>', '<Plug>(copilot-suggest-previous)', { desc = "Previous Copilot suggestion" })
+			vim.keymap.set('i', '<M-d>', "<Plug>(copilot-dismiss)", { desc = "Dismiss Copilot suggestion" })
 		end,
 	},
 }
