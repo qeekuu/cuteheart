@@ -64,6 +64,13 @@ return {
 	dependencies = { "nvim-tree/nvim-web-devicons" },
 	config = function()
 	  require("lualine").setup(require("cuteheart.statusline").lualine())
+	  -- Show or hide the names above the windows as soon as a split opens or closes
+	  vim.api.nvim_create_autocmd("WinResized", {
+	    group = vim.api.nvim_create_augroup("cuteheart-winbar", { clear = true }),
+	    callback = function()
+	      require("lualine").refresh({ scope = "tabpage", place = { "winbar" } })
+	    end,
+	  })
 	end,
   },
 -- Trouble

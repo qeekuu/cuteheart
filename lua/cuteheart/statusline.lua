@@ -156,6 +156,28 @@ local function meter(part)
   end
 end
 
+local function is_file_window(win)
+  if vim.api.nvim_win_get_config(win).relative ~= "" then
+    return false -- a float
+  end
+  local buftype = vim.bo[vim.api.nvim_win_get_buf(win)].buftype
+  return buftype == "" or buftype == "acwrite" or buftype == "terminal"
+end
+
+-- Name above the current window. Empty, so no bar at all, for plugin windows
+-- and when there is only one file window.
+function M.window_name()
+  local windows = vim.tbl_filter(is_file_window, vim.api.nvim_tabpage_list_wins(0))
+  if #windows < 2 or not vim.list_contains(windows, vim.api.nvim_get_current_win()) then
+    return ""
+  end
+  return vim.bo.buftype == "terminal" and "terminal" or M.name()
+end
+
+local function window_bar(group)
+  return { lualine_c = { { M.window_name, color = group, padding = { left = 2, right = 1 } } } }
+end
+
 -- Colors are highlight groups from highlights.lua, so they follow the variant
 function M.lualine()
   return {
@@ -207,6 +229,8 @@ function M.lualine()
       lualine_y = {},
       lualine_z = { position },
     },
+    winbar = window_bar("WinBar"),
+    inactive_winbar = window_bar("WinBarNC"),
   }
 end
 

@@ -46,6 +46,21 @@ equal("60 columns", statusline.layout(60, always, filetype, branch), { filetype 
 equal("36 columns", statusline.layout(36, always, filetype, branch), { filetype = false, git = false, meter = false })
 equal("no repo", statusline.layout(70, always, filetype, 0), { filetype = true, git = true, meter = true })
 
+-- Names above the windows
+vim.cmd("edit one.lua")
+equal("one window", statusline.window_name(), "")
+vim.cmd("vsplit two.lua")
+equal("split, new window", statusline.window_name(), "two.lua")
+vim.cmd("wincmd p")
+equal("split, old window", statusline.window_name(), "one.lua")
+vim.api.nvim_open_win(0, true, { relative = "editor", row = 1, col = 1, width = 10, height = 3 })
+equal("float", statusline.window_name(), "")
+vim.cmd("close | only | vnew")
+vim.bo.buftype = "nofile"
+equal("plugin window", statusline.window_name(), "")
+vim.cmd("wincmd p")
+equal("file next to a plugin window", statusline.window_name(), "")
+
 if #failures > 0 then
   io.stdout:write(table.concat(failures, "\n") .. "\n")
   io.stdout:write(("FAILED: %d of %d checks\n"):format(#failures, checks))
