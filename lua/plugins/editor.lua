@@ -1,4 +1,12 @@
 return {
+-- File icons
+  {
+    "nvim-tree/nvim-web-devicons",
+    config = function()
+      require("cuteheart.file_icons").setup()
+    end,
+  },
+-- File tree
   {
     "nvim-tree/nvim-tree.lua",
     version = "*",
