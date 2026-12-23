@@ -2,6 +2,7 @@
 local opt = vim.opt
 opt.number = true           -- Show line numbers
 -- opt.relativenumber = true-- Show relative line numbers
+opt.signcolumn = "yes"      -- Always there, so the text does not jump
 opt.cursorline = true	    -- Light the cursor line
 opt.mouse = "a"             -- Enable mouse support
 opt.guicursor = {           -- Cursor shapes per mode, in the color of the Cursor group

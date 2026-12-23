@@ -2,7 +2,7 @@
 local icons = require("cuteheart.icons")
 local severity = vim.diagnostic.severity
 
-local signs = {
+local symbols = {
   [severity.ERROR] = icons.heart_broken,
   [severity.WARN] = icons.warning,
   [severity.INFO] = icons.info,
@@ -10,7 +10,7 @@ local signs = {
 }
 
 local function icon(diagnostic)
-  return signs[diagnostic.severity]
+  return symbols[diagnostic.severity]
 end
 
 -- "Lua Diagnostics.  undefined-field"
@@ -47,7 +47,7 @@ end
 vim.diagnostic.config({
   severity_sort = true, -- errors first
   underline = true,
-  signs = { text = signs },
+  signs = false, -- the sign column is for the bars of gitsigns
   virtual_text = {
     spacing = 2,
     -- Only the most serious message of a line is shown, so only its icon too

@@ -40,15 +40,15 @@ lines, frame = float(2)
 equal("warning float", lines, { icons.warning .. " a warning" })
 equal("frame without an error", frame, nil)
 
-local signs, texts = {}, {}
+local signs, texts = 0, {}
 for _, mark in ipairs(vim.api.nvim_buf_get_extmarks(0, -1, 0, -1, { details = true })) do
   local details = mark[4]
-  if details.sign_text then signs[vim.trim(details.sign_text)] = true end
+  if details.sign_text then signs = signs + 1 end
   if details.virt_text then
     texts[mark[2] + 1] = table.concat(vim.tbl_map(function(chunk) return chunk[1] end, details.virt_text))
   end
 end
-equal("signs", signs, { [icons.heart_broken] = true, [icons.hint] = true, [icons.warning] = true })
+equal("signs next to the lines", signs, 0)
 equal("text after line 1", vim.trim(texts[1]), icons.heart_broken .. " first  second") -- Neovim joins lines with two spaces
 equal("text after line 2", vim.trim(texts[2]), icons.warning .. " a warning")
 

@@ -26,6 +26,11 @@ return {
 	  group_empty = true, -- groups empty folders in one line
 	  highlight_opened_files = "all", -- lights open files
 	  highlight_git = "name", -- colors names by git status (ignored are dimmed)
+	  root_folder_label = ":~",
+	  icons = {
+	    show = { git = false }, -- the color of the name says it already
+	    glyphs = { folder = { arrow_closed = "▸", arrow_open = "▾" } },
+	  },
 	},
 	filters = {
 	  dotfiles = false, -- show hidden files

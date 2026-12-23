@@ -200,7 +200,7 @@ local function plugins(p)
   local selected = { fg = p.text, bg = p.ribbon }
   local match = { fg = p.raspberry, bold = true }
   local label = { fg = p.powder, bg = p.raspberry, bold = true }
-  return {
+  local groups = {
     -- nvim-tree
     NvimTreeNormal = { link = "NormalFloat" },
     NvimTreeEndOfBuffer = { fg = p.blush },
@@ -292,6 +292,7 @@ local function plugins(p)
     GitSignsAdd = { link = "Added" },
     GitSignsChange = { link = "Changed" },
     GitSignsDelete = { link = "Removed" },
+    GitSignsDiffStaged = { fg = p.ash },
     GitSignsCurrentLineBlame = { fg = p.ash, italic = true },
 
     -- undotree
@@ -315,6 +316,13 @@ local function plugins(p)
     -- copilot. It looks like a comment, never like real code
     CopilotSuggestion = { fg = p.ash, italic = true },
   }
+  -- Bars of the lines that are already in `git add`
+  for _, change in ipairs({ "Add", "Change", "Delete", "Changedelete", "Topdelete", "Untracked" }) do
+    for _, place in ipairs({ "", "Nr", "Cul" }) do
+      groups["GitSignsStaged" .. change .. place] = { fg = p.ash }
+    end
+  end
+  return groups
 end
 
 -- Our own groups: the error window, the statusline and the start screen

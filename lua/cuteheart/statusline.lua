@@ -197,6 +197,10 @@ function M.lualine()
         },
         {
           "diff",
+          source = function() -- counted by gitsigns, also before saving
+            local status = vim.b.gitsigns_status_dict
+            return status and { added = status.added, modified = status.changed, removed = status.removed }
+          end,
           cond = file_shows("git"),
           diff_color = { added = "CuteheartAdded", modified = "CuteheartChanged", removed = "CuteheartRemoved" },
         },
