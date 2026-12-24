@@ -89,11 +89,31 @@ NVIM_APPNAME=cuteheart nvim
 The first start downloads the plugins and language servers. Give it a few minutes before
 you close Neovim. Good time for a tea ☕ `:Mason` shows what is still being installed.
 
-For a short command, add this to your `~/.bashrc` or `~/.zshrc`:
+### Which command opens it
+
+Plain `nvim` still opens your old config. Pick one of these lines and add it to your
+`~/.bashrc` or `~/.zshrc`, then open a new terminal.
+
+**Option 1: `nvim` opens cuteheart.** Good if you want to use it every day:
+
+```bash
+export NVIM_APPNAME=cuteheart
+```
+
+Your old config is still there. `NVIM_APPNAME=nvim nvim` opens it once, and removing the
+line brings it back for good. If you start Neovim from the system menu and not from a
+terminal, it may still open the old one.
+
+**Option 2: a separate `cuteheart` command.** Good if you only want to try it:
 
 ```bash
 alias cuteheart='NVIM_APPNAME=cuteheart nvim'
 ```
+
+Then `cuteheart file.lua` opens cuteheart, and `nvim file.lua` opens your old config.
+
+Both configs keep their own plugins, language servers and undo history, so they do not
+get in each other's way.
 
 ### What you need
 
@@ -207,7 +227,7 @@ file, so your love letters stay private.
 - **In Mason, update servers one by one with `u`.** `U` updates all of them, also the C# server,
   and its newer versions need .NET 11.
 - **Colors look wrong in tmux?** Add `set -as terminal-features ",*:RGB"` to `~/.tmux.conf`.
-- **Breaking up?** Delete `~/.config/cuteheart`, `~/.local/share/cuteheart`,
+- **Breaking up?** Remove the line from your `~/.bashrc` or `~/.zshrc` and delete `~/.config/cuteheart`, `~/.local/share/cuteheart`,
   `~/.local/state/cuteheart` and `~/.cache/cuteheart`. No hard feelings 💔
 
 ---
