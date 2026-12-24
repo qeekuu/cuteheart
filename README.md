@@ -25,10 +25,8 @@ that smiles, sleeps, and gets sad when your code has errors 💗
 
 ## What is this?
 
-cuteheart is what happens when a serious editor falls in love.
-
-Under the ribbons it is a complete setup: language servers, completion, fuzzy search,
-git, an undo history. But there is also a big faint heart **behind your code**, and it
+cuteheart is a complete Neovim setup in pink: language servers, completion, fuzzy search,
+git and an undo history. There is also a big faint heart **behind your code**, and it
 cares. Break something and it cries. Fix it and it smiles again. And if you start Neovim
 in the middle of the night, it is already asleep and tells you to do the same.
 
@@ -47,12 +45,12 @@ Too sweet? You can switch off every decoration, see [Settings](#%EF%B8%8F-settin
 
 ---
 
-## 💋 Kiss and 🍒 Cherry
+## Kiss and Cherry
 
 There are two variants. **Kiss** is light and comes with the morning, **Cherry** is dark
 and takes over at 18:00. `\k` switches them whenever you like.
 
-| 💋 Kiss | 🍒 Cherry |
+| Kiss | Cherry |
 |:---:|:---:|
 | ![Code in Kiss](assets/code-kiss.png) | ![Code in Cherry](assets/code-cherry.png) |
 
